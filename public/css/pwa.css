@@ -1,0 +1,414 @@
+/**
+ * PWA-specific Styles
+ * Styles for Progressive Web App features
+ */
+
+/* PWA Install Banner */
+.pwa-install-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 40px rgba(30, 58, 138, 0.3);
+    color: white;
+    min-width: 300px;
+    max-width: 90vw;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pwa-install-banner.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+    pointer-events: none;
+}
+
+.pwa-install-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pwa-install-icon {
+    font-size: 32px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.pwa-install-text {
+    flex: 1;
+}
+
+.pwa-install-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.pwa-install-desc {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.pwa-install-button {
+    background: white;
+    color: #1E3A8A;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pwa-install-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.pwa-install-button:active {
+    transform: scale(0.98);
+}
+
+.pwa-install-dismiss {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.pwa-install-dismiss:hover {
+    opacity: 1;
+}
+
+/* Update Banner */
+.update-banner {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    border-radius: 12px;
+    padding: 14px 20px;
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+    color: white;
+    min-width: 300px;
+    max-width: 90vw;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.update-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.update-banner-content span {
+    flex: 1;
+    font-weight: 500;
+}
+
+/* Offline Indicator */
+.offline-indicator {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #EF4444;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    z-index: 9999;
+    animation: fadeInOut 0.3s ease;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Connection Status - Offline State */
+.connection-status.offline {
+    background: #EF4444 !important;
+}
+
+.connection-status.offline .status-indicator {
+    background: white !important;
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* PWA Install Button (in menu) */
+.pwa-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    border-radius: 8px;
+}
+
+.pwa-menu-item:hover {
+    background: #F3F4F6;
+}
+
+.pwa-menu-icon {
+    font-size: 20px;
+}
+
+.pwa-menu-text {
+    flex: 1;
+}
+
+.pwa-menu-badge {
+    background: #3B82F6;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Push Notification Permission Banner */
+.push-permission-banner {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    max-width: 320px;
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.push-permission-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.push-permission-title {
+    font-weight: 600;
+    color: #1F2937;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.push-permission-desc {
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.4;
+}
+
+.push-permission-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.push-permission-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.push-permission-allow {
+    background: #1E3A8A;
+    color: white;
+    border: none;
+}
+
+.push-permission-allow:hover {
+    background: #1e40af;
+}
+
+.push-permission-later {
+    background: #F3F4F6;
+    color: #374151;
+    border: none;
+}
+
+.push-permission-later:hover {
+    background: #E5E7EB;
+}
+
+/* Standalone Mode Adjustments */
+@media (display-mode: standalone) {
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+
+    .room-header {
+        padding-top: max(16px, env(safe-area-inset-top));
+    }
+
+    .control-bar {
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+}
+
+/* iOS PWA Standalone Fixes */
+@supports (-webkit-touch-callout: none) {
+    /* iOS standalone mode */
+    body.ios-standalone {
+        /* Add iOS-specific fixes */
+    }
+}
+
+/* Safe Area Support */
+@supports (padding: max(0px)) {
+    .safe-area-top {
+        padding-top: max(16px, env(safe-area-inset-top));
+    }
+
+    .safe-area-bottom {
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .safe-area-left {
+        padding-left: max(16px, env(safe-area-inset-left));
+    }
+
+    .safe-area-right {
+        padding-right: max(16px, env(safe-area-inset-right));
+    }
+}
+
+/* Loading Skeleton for PWA */
+.skeleton {
+    background: linear-gradient(90deg, #F0F0F0 25%, #E0E0E0 50%, #F0F0F0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Responsive PWA Banners */
+@media (max-width: 640px) {
+    .pwa-install-banner {
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+        transform: none;
+        min-width: auto;
+    }
+
+    .pwa-install-banner.hidden {
+        transform: translateY(20px);
+    }
+
+    .update-banner {
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        transform: none;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .push-permission-banner {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        max-width: none;
+    }
+}
+
+/* Dark Mode Support for PWA Elements */
+@media (prefers-color-scheme: dark) {
+    .pwa-install-banner {
+        background: linear-gradient(135deg, #374151 0%, #1F2937 100%);
+    }
+
+    .pwa-install-button {
+        background: #60A5FA;
+        color: #1F2937;
+    }
+
+    .push-permission-banner {
+        background: #374151;
+    }
+
+    .push-permission-title {
+        color: #F9FAFB;
+    }
+
+    .push-permission-desc {
+        color: #D1D5DB;
+    }
+
+    .push-permission-later {
+        background: #4B5563;
+        color: #F3F4F6;
+    }
+
+    .push-permission-later:hover {
+        background: #6B7280;
+    }
+}

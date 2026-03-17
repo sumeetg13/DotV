@@ -1,0 +1,516 @@
+/**
+ * Permission Modal Styles
+ * Beautiful, user-friendly permission request UI
+ */
+
+/* Permission Modal Overlay */
+.permission-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20000;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Permission Modal */
+.permission-modal {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Permission Modal Icon */
+.permission-modal-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Permission Modal Title */
+.permission-modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-dark-blue, #1E3A8A);
+    margin: 0 0 12px 0;
+}
+
+/* Permission Modal Text */
+.permission-modal-text {
+    font-size: 16px;
+    color: var(--color-text, #1F2937);
+    line-height: 1.5;
+    margin: 0 0 24px 0;
+}
+
+/* Permission Modal Features */
+.permission-modal-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 28px 0;
+    text-align: left;
+}
+
+.permission-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--color-light-bg, #F3F4F6);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text, #1F2937);
+}
+
+.permission-feature-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+/* Permission Modal Buttons */
+.permission-modal .btn {
+    width: 100%;
+    margin-bottom: 12px;
+    font-size: 16px;
+    padding: 16px;
+    font-weight: 600;
+}
+
+.permission-modal .btn:last-child {
+    margin-bottom: 0;
+}
+
+.btn-large {
+    padding: 18px 24px;
+    font-size: 18px;
+}
+
+/* Granting State */
+.permission-modal.granting .btn-primary {
+    position: relative;
+    color: transparent;
+}
+
+.permission-modal.granting .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border: 3px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+    .permission-modal {
+        background: var(--color-surface, #374151);
+        color: var(--color-text, #F9FAFB);
+    }
+
+    .permission-modal-title {
+        color: var(--color-text, #F9FAFB);
+    }
+
+    .permission-modal-text {
+        color: var(--color-text-light, #D1D5DB);
+    }
+
+    .permission-feature {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--color-text, #F9FAFB);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .permission-modal {
+        padding: 24px;
+        border-radius: 20px;
+    }
+
+    .permission-modal-icon {
+        font-size: 48px;
+    }
+
+    .permission-modal-title {
+        font-size: 20px;
+    }
+
+    .permission-modal-text {
+        font-size: 14px;
+    }
+
+    .permission-feature {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    .permission-modal-icon,
+    .permission-feature-icon {
+        font-size: 20px;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .permission-modal {
+        padding: 20px;
+        max-width: 500px;
+    }
+
+    .permission-modal-features {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .permission-feature {
+        flex: 1;
+        min-width: 140px;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .permission-modal-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+    }
+}
+
+/* iOS Specific Fixes */
+@supports (-webkit-touch-callout: none) {
+    .permission-modal {
+        border-radius: 20px;
+    }
+
+    .permission-modal .btn {
+        -webkit-appearance: none;
+    }
+}
+
+/* Small Permission Banner (Alternative) */
+.permission-banner {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+    min-width: 300px;
+    max-width: 90vw;
+    animation: slideUp 0.3s ease;
+}
+
+.permission-banner-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.permission-banner-content {
+    flex: 1;
+    text-align: left;
+}
+
+.permission-banner-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-dark-blue, #1E3A8A);
+    margin-bottom: 2px;
+}
+
+.permission-banner-text {
+    font-size: 12px;
+    color: var(--color-text-light, #6B7280);
+}
+
+.permission-banner-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--color-text-light, #6B7280);
+}
+
+/* PWA Standalone Mode Adjustments */
+@media (display-mode: standalone) {
+    .permission-modal {
+        max-width: 380px;
+        padding: 28px;
+    }
+
+    .permission-modal-title {
+        font-size: 22px;
+    }
+}
+
+/* Safe Area Support */
+.permission-modal {
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+
+/* Permission Status Indicator */
+.permission-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.permission-status.granted {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.permission-status.denied {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.permission-status.prompt {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.permission-status.unknown {
+    background: #E5E7EB;
+    color: #374151;
+}
+
+/* Permission Settings Link */
+.permission-settings-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-light-blue, #3B82F6);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.permission-settings-link:hover {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.permission-settings-link::after {
+    content: '→';
+    margin-left: 4px;
+}
+
+/* Camera/Mic Permission Icons in UI */
+.permission-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 10px;
+}
+
+.permission-icon.camera {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+.permission-icon.mic {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.permission-icon.both {
+    background: #E0E7FF;
+    color: #3730A3;
+}
+
+/* Animated permission request hint */
+.permission-hint {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    z-index: 9998;
+    animation: slideDown 0.5s ease, pulse 2s infinite;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+}
+
+/* Permission denied state styling */
+.permission-denied-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30000;
+    padding: 20px;
+}
+
+.permission-denied-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.permission-denied-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.permission-denied-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #991B1B;
+    margin: 0 0 12px 0;
+}
+
+.permission-denied-text {
+    font-size: 14px;
+    color: #6B7280;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    white-space: pre-line;
+}
+
+.permission-denied-steps {
+    text-align: left;
+    background: #FEF2F2;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.permission-denied-steps ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.permission-denied-steps li {
+    font-size: 13px;
+    color: #991B1B;
+    margin-bottom: 8px;
+}
+
+.permission-denied-steps li:last-child {
+    margin-bottom: 0;
+}
+
+/* Retry button */
+.permission-retry-btn {
+    background: #1E3A8A;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.permission-retry-btn:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+}
+
+.permission-retry-btn:active {
+    transform: translateY(0);
+}

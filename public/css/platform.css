@@ -1,0 +1,464 @@
+/**
+ * Platform-Specific Browser Optimizations
+ * Handles iOS Safari, Chrome Android, and other platform-specific issues
+ */
+
+/* ========== iOS Safari ========== */
+
+/* Fix iOS elastic scroll bouncing */
+@supports (-webkit-touch-callout: none) {
+    html,
+    body {
+        overscroll-behavior-y: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Prevent pull-to-refresh on iOS */
+    .room-page,
+    .video-container {
+        overscroll-behavior: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Fix iOS input zoom */
+    input,
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+
+    /* Fix iOS select styling */
+    select {
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007CB2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px top 50%;
+        background-size: 12px auto;
+        padding-right: 36px;
+    }
+
+    /* Remove iOS highlight */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fix iOS video playsinline */
+    video {
+        -webkit-plays-inline: true;
+        plays-inline: true;
+        object-fit: cover;
+    }
+
+    /* iOS PWA splash screen support */
+    @media (display-mode: standalone) {
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        .room-header {
+            padding-top: max(16px, env(safe-area-inset-top));
+        }
+
+        .control-bar {
+            padding-bottom: max(16px, env(safe-area-inset-bottom));
+        }
+
+        .chat-panel {
+            padding-top: env(safe-area-inset-top);
+        }
+    }
+
+    /* iOS notch support */
+    @supports (padding: max(0px)) {
+        .safe-area-notched {
+            padding-top: max(16px, env(safe-area-inset-top));
+            padding-bottom: max(16px, env(safe-area-inset-bottom));
+        }
+    }
+
+    /* Fix iOS position: fixed */
+    .control-bar,
+    .room-header {
+        position: fixed;
+        transform: translate3d(0, 0, 0);
+        -webkit-transform: translate3d(0, 0, 0);
+    }
+
+    /* iOS cursor fixes */
+    input,
+    textarea,
+    button,
+    a {
+        cursor: pointer;
+    }
+}
+
+/* ========== iOS Chrome/Edge ========== */
+
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-color-index: 0) {
+    /* iOS-specific fixes */
+    .video-tile video {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+
+/* ========== Android Chrome ========== */
+
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+    /* Android input styling */
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+        outline-offset: 0;
+    }
+
+    /* Android button styling */
+    button::after {
+        border: none;
+    }
+
+    /* Fix Android video scaling */
+    video {
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
+    }
+}
+
+/* ========== Samsung Internet ========== */
+
+@supports (-webkit-touch-callout: none) and (not (translate: none)) {
+    /* Samsung Internet specific fixes */
+    .video-grid {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+
+/* ========== Firefox Mobile ========== */
+
+@supports (-moz-appearance: none) {
+    /* Firefox mobile specific */
+    input[type="range"] {
+        -moz-appearance: none;
+    }
+
+    /* Firefox video fixes */
+    video {
+        -moz-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+
+/* ========== Desktop Browser Optimizations ========== */
+
+@media (min-width: 769px) {
+    /* Desktop hover effects */
+    .btn:hover:not(:active) {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .control-btn:hover:not(:active) {
+        transform: scale(1.05);
+        background: var(--color-dark-blue);
+    }
+
+    /* Desktop focus styles */
+    .btn:focus-visible,
+    .control-btn:focus-visible {
+        outline: 2px solid var(--color-light-blue);
+        outline-offset: 2px;
+    }
+
+    /* Smooth scrolling for desktop */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Desktop cursor styles */
+    .btn,
+    .control-btn,
+    a {
+        cursor: pointer;
+    }
+}
+
+/* ========== High DPI/Retina Displays ========== */
+
+@media (-webkit-min-device-pixel-ratio: 2),
+       (min-resolution: 192dpi) {
+    /* Crisper borders on retina */
+    .video-tile {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    /* Better quality icons */
+    .control-btn::before {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* ========== Reduced Motion ========== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .toast {
+        animation: none;
+    }
+
+    .modal {
+        animation: none;
+    }
+}
+
+/* ========== Dark Mode ========== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-background: #1F2937;
+        --color-surface: #374151;
+        --color-text: #F9FAFB;
+        --color-text-light: #D1D5DB;
+        --color-border: #4B5563;
+    }
+
+    body {
+        background: var(--color-background);
+        color: var(--color-text);
+    }
+
+    .landing-card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+    }
+
+    .input {
+        background: var(--color-background);
+        border: 1px solid var(--color-border);
+        color: var(--color-text);
+    }
+
+    .video-tile {
+        background: #111827;
+    }
+
+    .chat-panel {
+        background: var(--color-surface);
+    }
+
+    .modal {
+        background: var(--color-surface);
+    }
+
+    .toast {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        color: var(--color-text);
+    }
+}
+
+/* ========== Print Styles ========== */
+
+@media print {
+    .control-bar,
+    .chat-panel,
+    .toast,
+    .modal-overlay {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .video-grid {
+        page-break-inside: avoid;
+    }
+}
+
+/* ========== Landscape Mode on Mobile ========== */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    /* Compact header in landscape */
+    .room-header {
+        padding: 8px 16px;
+        min-height: 48px;
+    }
+
+    .room-header .logo {
+        font-size: 18px;
+    }
+
+    /* Compact controls */
+    .control-bar {
+        padding: 8px 12px;
+        min-height: 56px;
+    }
+
+    .control-btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 10px;
+        font-size: 20px;
+    }
+
+    /* Hide chat toggle in landscape (or make it smaller) */
+    #chatToggleBtn {
+        display: flex;
+    }
+
+    /* Adjust video grid */
+    .video-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        grid-auto-rows: minmax(120px, 1fr);
+    }
+}
+
+/* ========== Very Small Devices ========== */
+
+@media (max-width: 360px) {
+    /* Extra compact layout */
+    .landing-card {
+        padding: 16px;
+    }
+
+    .landing-logo {
+        font-size: 28px;
+    }
+
+    .control-btn {
+        min-width: 48px;
+        min-height: 48px;
+        padding: 12px;
+        font-size: 20px;
+    }
+
+    .room-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .room-header .btn {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}
+
+/* ========== Platform Detection Classes ========== */
+
+.ios .room-header {
+    /* iOS-specific header adjustments */
+}
+
+.ios .control-bar {
+    /* iOS-specific control bar adjustments */
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+.android .control-btn {
+    /* Android-specific button adjustments */
+    border-radius: 50%;
+}
+
+.android .input {
+    /* Android-specific input adjustments */
+    border-radius: 8px;
+}
+
+.standalone .room-header {
+    /* PWA standalone adjustments */
+    padding-top: max(16px, env(safe-area-inset-top));
+}
+
+.standalone .control-bar {
+    /* PWA standalone adjustments */
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* ========== Video-Specific Platform Fixes ========== */
+
+/* iOS video object-fit fix */
+@supports (-webkit-touch-callout: none) {
+    .video-tile video {
+        object-fit: cover;
+        -webkit-object-fit: cover;
+    }
+}
+
+/* Android video mirroring fix */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+    .video-tile.mirrored video {
+        transform: scaleX(-1);
+        -webkit-transform: scaleX(-1);
+    }
+}
+
+/* ========== Audio/Waveform Platform Fixes ========== */
+
+/* iOS audio visualization */
+@supports (-webkit-touch-callout: none) {
+    .audio-waveform {
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+    }
+}
+
+/* ========== Text Selection Platform Fixes ========== */
+
+/* iOS text selection */
+@supports (-webkit-touch-callout: none) {
+    .chat-message .message-text {
+        -webkit-user-select: text;
+        user-select: text;
+    }
+}
+
+/* Android text selection */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+    .chat-message .message-text {
+        user-select: text;
+    }
+}
+
+/* ========== Scrollbar Platform Styling ========== */
+
+/* macOS/iOS scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Firefox scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}

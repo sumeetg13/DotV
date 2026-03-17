@@ -1,18 +1,385 @@
 <!DOCTYPE html>
-<html>
-<head><title>Join Room</title></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1E3A8A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DotV">
+    <meta name="application-name" content="DotV">
+    <meta name="description" content="Crystal-clear voice and video calls with real-time chat. Optimized for local network usage.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="msapplication-TileColor" content="#1E3A8A">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/icons/icon-120x120.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="">
+
+    <title>DotV - Voice & Video Communication Platform</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pwa.css">
+    <link rel="stylesheet" href="/css/mobile.css">
+    <link rel="stylesheet" href="/css/platform.css">
+    <link rel="stylesheet" href="/css/permissions.css">
+</head>
 <body>
-  <h2>Enter Room ID</h2>
-  <form id="joinForm">
-    <input id="roomId" required />
-    <button>Join</button>
-  </form>
-  <script>
-    document.getElementById('joinForm').onsubmit = e => {
-      e.preventDefault()
-      const room = document.getElementById('roomId').value
-      window.location.href = `/room/${room}`
-    }
-  </script>
+    <div class="landing-page">
+        <div class="landing-container">
+            <div class="landing-card">
+                <div class="landing-logo">DotV</div>
+                <p class="landing-subtitle">Connect with crystal-clear voice and video calls</p>
+
+                <form id="joinForm" class="landing-form">
+                    <!-- Call Mode Selector -->
+                    <div class="landing-label">Select Call Mode</div>
+                    <div class="landing-mode-selector">
+                        <label class="mode-option active">
+                            <input type="radio" name="callMode" value="video" checked>
+                            <div class="mode-icon">📹</div>
+                            <div class="mode-label">Video Call</div>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="callMode" value="voice">
+                            <div class="mode-icon">🎤</div>
+                            <div class="mode-label">Voice Only</div>
+                        </label>
+                    </div>
+
+                    <!-- Room ID Input -->
+                    <div class="landing-input-group">
+                        <label class="landing-label" for="roomId">Enter Room ID</label>
+                        <input
+                            type="text"
+                            id="roomId"
+                            class="input"
+                            placeholder="e.g., meeting-room-123"
+                            required
+                            autocomplete="off"
+                            pattern="[a-zA-Z0-9-]+"
+                            title="Room ID can only contain letters, numbers, and hyphens"
+                        >
+                    </div>
+
+                    <!-- Username Input (Optional) -->
+                    <div class="landing-input-group">
+                        <label class="landing-label" for="username">Your Name (Optional)</label>
+                        <input
+                            type="text"
+                            id="username"
+                            class="input"
+                            placeholder="Enter your name"
+                            autocomplete="nickname"
+                        >
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="landing-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Join Room
+                        </button>
+                    </div>
+                </form>
+
+                <div class="landing-divider">
+                    <span>or</span>
+                </div>
+
+                <!-- Create New Room Button -->
+                <button id="createRoomBtn" class="btn btn-secondary" style="width: 100%;">
+                    Create New Room
+                </button>
+
+                <!-- Local Network Info -->
+                <div id="networkInfo" style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background-color: #F0F9FF; border-radius: var(--radius-md); border: 1px solid #BAE6FD;">
+                    <div style="font-weight: 600; color: var(--color-dark-blue); margin-bottom: var(--spacing-xs);">
+                        🌐 Local Network Access
+                    </div>
+                    <div style="font-size: 0.875rem; color: var(--color-text-light); margin-bottom: var(--spacing-sm);">
+                        Share this URL with others on your network:
+                    </div>
+                    <div id="localUrlDisplay" style="background-color: var(--color-white); padding: var(--spacing-sm); border-radius: var(--radius-sm); font-family: monospace; font-size: 0.875rem; word-break: break-all; color: var(--color-dark-blue); display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-sm);">
+                        <span id="localUrlText">Detecting...</span>
+                        <button id="copyUrlBtn" style="background: none; border: none; cursor: pointer; padding: var(--spacing-xs); color: var(--color-light-blue); font-size: 1.2rem;" title="Copy URL">
+                            📋
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <div style="margin-top: var(--spacing-lg); text-align: left;">
+                    <div class="landing-label" style="margin-bottom: var(--spacing-sm);">Features:</div>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: var(--spacing-xs); color: var(--color-text-light);">
+                            ✨ HD Video Calls with multiple participants
+                        </li>
+                        <li style="margin-bottom: var(--spacing-xs); color: var(--color-text-light);">
+                            🎤 Crystal-clear voice calls
+                        </li>
+                        <li style="margin-bottom: var(--spacing-xs); color: var(--color-text-light);">
+                            💬 Real-time chat during calls
+                        </li>
+                        <li style="margin-bottom: var(--spacing-xs); color: var(--color-text-light);">
+                            🖥️ Screen sharing capabilities
+                        </li>
+                        <li style="color: var(--color-text-light);">
+                            🌐 Optimized for local network usage
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container for Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- PWA Install Banner -->
+    <div id="pwaInstallBanner" class="pwa-install-banner hidden">
+        <div class="pwa-install-content">
+            <div class="pwa-install-icon">📲</div>
+            <div class="pwa-install-text">
+                <div class="pwa-install-title">Install DotV</div>
+                <div class="pwa-install-desc">Get the full experience</div>
+            </div>
+            <button id="pwaInstallBtn" class="pwa-install-button">Install</button>
+            <button id="pwaInstallDismiss" class="pwa-install-dismiss">×</button>
+        </div>
+    </div>
+
+    <!-- PWA Manager -->
+    <script src="/js/pwa-manager.js"></script>
+    <script>
+        // Initialize PWA
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await pwaManager.initialize();
+
+                // Show install banner if app is installable (and not already installed)
+                if (pwaManager.canInstall() && !pwaManager.isStandalone()) {
+                    const installBanner = document.getElementById('pwaInstallBanner');
+                    const installBtn = document.getElementById('pwaInstallBtn');
+                    const dismissBtn = document.getElementById('pwaInstallDismiss');
+
+                    // Show banner after a delay
+                    setTimeout(() => {
+                        installBanner.classList.remove('hidden');
+                    }, 3000);
+
+                    // Install button handler
+                    installBtn.addEventListener('click', async () => {
+                        const installed = await pwaManager.promptInstall();
+                        if (installed) {
+                            installBanner.classList.add('hidden');
+                        }
+                    });
+
+                    // Dismiss button handler
+                    dismissBtn.addEventListener('click', () => {
+                        installBanner.classList.add('hidden');
+                    });
+                }
+
+                // Request notification permission on user interaction
+                document.addEventListener('click', async () => {
+                    await pwaManager.requestNotificationPermission();
+                }, { once: true });
+
+            } catch (error) {
+                console.error('PWA initialization failed:', error);
+            }
+        });
+
+        // DOM Elements
+        const joinForm = document.getElementById('joinForm');
+        const roomIdInput = document.getElementById('roomId');
+        const usernameInput = document.getElementById('username');
+        const createRoomBtn = document.getElementById('createRoomBtn');
+        const modeOptions = document.querySelectorAll('.mode-option');
+        const localUrlDisplay = document.getElementById('localUrlDisplay');
+        const localUrlText = document.getElementById('localUrlText');
+        const copyUrlBtn = document.getElementById('copyUrlBtn');
+
+        // Initialize call mode
+        let callMode = 'video';
+
+        // Mode selection handling
+        modeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                modeOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                callMode = option.querySelector('input').value;
+            });
+        });
+
+        // Generate random room ID
+        function generateRoomId() {
+            const adjectives = ['swift', 'bright', 'calm', 'happy', 'smart', 'quick', 'clear', 'smooth'];
+            const nouns = ['meeting', 'chat', 'call', 'room', 'talk', 'connect', 'gather', 'conference'];
+            const randomNum = Math.floor(Math.random() * 999);
+
+            const adjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+            const noun = nouns[Math.floor(Math.random() * nouns.length)];
+
+            return `${adjective}-${noun}-${randomNum}`;
+        }
+
+        // Create new room
+        createRoomBtn.addEventListener('click', () => {
+            const newRoomId = generateRoomId();
+            usernameInput.value = usernameInput.value || `Host_${Math.floor(Math.random() * 1000)}`;
+
+            // Store user data
+            localStorage.setItem('dotv_username', usernameInput.value);
+            localStorage.setItem('dotv_call_mode', callMode);
+
+            // Navigate to room
+            window.location.href = `/room/${newRoomId}`;
+        });
+
+        // Join existing room
+        joinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const roomId = roomIdInput.value.trim();
+            const username = usernameInput.value.trim() || `User_${Math.floor(Math.random() * 1000)}`;
+
+            if (!roomId) {
+                showToast('error', 'Validation Error', 'Please enter a room ID');
+                return;
+            }
+
+            // Validate room ID format
+            if (!/^[a-zA-Z0-9-]+$/.test(roomId)) {
+                showToast('error', 'Invalid Room ID', 'Room ID can only contain letters, numbers, and hyphens');
+                return;
+            }
+
+            // Store user data
+            localStorage.setItem('dotv_username', username);
+            localStorage.setItem('dotv_call_mode', callMode);
+
+            // Navigate to room
+            window.location.href = `/room/${roomId}`;
+        });
+
+        // Toast notification system
+        function showToast(type, title, message) {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icons = {
+                success: '✓',
+                error: '✕',
+                warning: '⚠',
+                info: 'ℹ'
+            };
+
+            toast.innerHTML = `
+                <div class="toast-icon">${icons[type] || icons.info}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        // Detect and display local URL
+        function detectLocalUrl() {
+            // Get the current URL (this will be the local IP if accessed from LAN)
+            const currentUrl = window.location.href;
+
+            // Remove trailing slash and /index.html if present
+            const baseUrl = currentUrl.replace(/\/$/, '').replace('/index.html', '');
+
+            // Display the URL
+            localUrlText.textContent = baseUrl;
+
+            // Store for later use
+            localStorage.setItem('dotv_base_url', baseUrl);
+
+            return baseUrl;
+        }
+
+        // Copy URL to clipboard
+        copyUrlBtn.addEventListener('click', async () => {
+            const url = localUrlText.textContent;
+
+            try {
+                await navigator.clipboard.writeText(url);
+                showToast('success', 'URL Copied!', 'Share this URL with others on your network');
+                copyUrlBtn.textContent = '✅';
+                setTimeout(() => {
+                    copyUrlBtn.textContent = '📋';
+                }, 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('success', 'URL Copied!', 'Share this URL with others on your network');
+                    copyUrlBtn.textContent = '✅';
+                    setTimeout(() => {
+                        copyUrlBtn.textContent = '📋';
+                    }, 2000);
+                } catch (err) {
+                    showToast('error', 'Copy Failed', 'Could not copy URL to clipboard');
+                }
+                document.body.removeChild(textArea);
+            }
+        });
+
+        // Load saved username
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUsername = localStorage.getItem('dotv_username');
+            if (savedUsername) {
+                usernameInput.value = savedUsername;
+            }
+
+            // Auto-focus on room ID input
+            roomIdInput.focus();
+
+            // Detect and display local URL
+            detectLocalUrl();
+        });
+
+        // Handle keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Press Enter to join when in room input
+            if (e.key === 'Enter' && document.activeElement === roomIdInput) {
+                joinForm.dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
 </body>
 </html>

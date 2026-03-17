@@ -1,12 +1,455 @@
 <!DOCTYPE html>
-<!-- This file is used to display the video room interface -->
-<html>
-<head><title>Room</title></head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1E3A8A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DotV">
+    <meta name="application-name" content="DotV">
+    <meta name="description" content="Crystal-clear voice and video calls with real-time chat.">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- iOS Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
+
+    <title>Room - DotV Communication Platform</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/pwa.css">
+    <link rel="stylesheet" href="/css/mobile.css">
+    <link rel="stylesheet" href="/css/platform.css">
+    <link rel="stylesheet" href="/css/permissions.css">
+</head>
 <body>
-  <h2 id="roomHeader"></h2>
-  <video id="localVideo" autoplay muted playsinline width="300"></video>
-  <video id="remoteVideo" autoplay playsinline width="300"></video>
-  <script src="/socket.io/socket.io.js"></script>
-<script src="/script.js"></script>
+    <div class="room-page">
+        <!-- Header -->
+        <header class="room-header">
+            <div class="room-info">
+                <a href="/" class="logo" style="text-decoration: none;">
+                    <span>DotV</span>
+                </a>
+                <span class="room-id" id="roomIdDisplay"></span>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <div class="status-indicator"></div>
+                <span id="statusText">Connecting...</span>
+            </div>
+            <button id="leaveBtn" class="btn btn-danger">Leave Call</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="room-main">
+            <!-- Video/Grid Container -->
+            <div class="video-container">
+                <div id="videoGrid" class="video-grid">
+                    <!-- Videos will be dynamically added here -->
+                </div>
+
+                <!-- Empty State (when no participants) -->
+                <div id="emptyState" class="empty-state hidden">
+                    <div class="empty-state-icon">📹</div>
+                    <h3 class="empty-state-title">Waiting for participants</h3>
+                    <p class="empty-state-message">Share the room ID with others to start the call</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Setting up your camera and microphone...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="error-state hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3 class="error-title">Camera/Microphone Access Required</h3>
+                    <p class="error-message" id="errorMessage"></p>
+                    <div class="error-actions">
+                        <button id="retryBtn" class="btn btn-primary">Try Again</button>
+                        <button id="voiceModeBtn" class="btn btn-secondary">Join with Voice Only</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <aside id="chatPanel" class="chat-panel collapsed">
+                <div class="chat-header">
+                    <h3>Chat</h3>
+                    <button id="closeChatBtn" class="chat-close">×</button>
+                </div>
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            class="chat-input"
+                            placeholder="Type a message..."
+                            autocomplete="off"
+                        >
+                        <button id="sendChatBtn" class="chat-send">Send</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Control Bar -->
+        <div class="control-bar">
+            <!-- Microphone Toggle -->
+            <button
+                id="micBtn"
+                class="control-btn"
+                data-tooltip="Toggle Microphone"
+                aria-label="Toggle Microphone"
+            >
+                🎤
+            </button>
+
+            <!-- Camera Toggle -->
+            <button
+                id="cameraBtn"
+                class="control-btn"
+                data-tooltip="Toggle Camera"
+                aria-label="Toggle Camera"
+            >
+                📹
+            </button>
+
+            <!-- Screen Share -->
+            <button
+                id="screenShareBtn"
+                class="control-btn secondary"
+                data-tooltip="Share Screen"
+                aria-label="Share Screen"
+            >
+                🖥️
+            </button>
+
+            <!-- Chat Toggle -->
+            <button
+                id="chatToggleBtn"
+                class="control-btn secondary"
+                data-tooltip="Toggle Chat"
+                aria-label="Toggle Chat"
+            >
+                💬
+                <span id="chatBadge" class="badge hidden">0</span>
+            </button>
+
+            <!-- Participants List -->
+            <button
+                id="participantsBtn"
+                class="control-btn secondary"
+                data-tooltip="Participants"
+                aria-label="View Participants"
+            >
+                👥
+                <span id="participantCount" class="badge">1</span>
+            </button>
+
+            <!-- Leave Call -->
+            <button
+                id="leaveControlBtn"
+                class="control-btn"
+                style="background-color: var(--color-error);"
+                data-tooltip="Leave Call"
+                aria-label="Leave Call"
+            >
+                📞
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Participants Modal -->
+    <div id="participantsModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Participants (<span id="modalParticipantCount">1</span>)</h2>
+                <button id="closeParticipantsModal" class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="participantsList" class="participant-list">
+                    <!-- Participants will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leave Call Confirmation Modal -->
+    <div id="leaveCallModal" class="modal-overlay">
+        <div class="modal-leave-confirm">
+            <div class="leave-confirm-content">
+                <div class="leave-icon">📞</div>
+                <h3>Leave Call?</h3>
+                <p>Are you sure you want to leave this call?</p>
+                <div class="leave-confirm-buttons">
+                    <button id="cancelLeaveBtn" class="btn btn-secondary">Cancel</button>
+                    <button id="confirmLeaveBtn" class="btn btn-danger">Leave Call</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/pwa-manager.js"></script>
+    <script src="/js/mobile-manager.js"></script>
+    <script src="/js/permission-manager.js"></script>
+    <script src="/js/permission-fallback.js"></script>
+    <script src="/js/state-manager.js"></script>
+    <script src="/js/socket-manager.js"></script>
+    <script src="/js/media-manager.js"></script>
+    <script src="/js/webrtc-manager.js"></script>
+    <script src="/js/chat-manager.js"></script>
+    <script src="/js/ui-manager.js"></script>
+    <script src="/js/app-fixed.js"></script>
+
+    <!-- Emergency leave functionality (always works) -->
+    <script>
+        // Emergency leave function that always works
+        function emergencyLeave() {
+            console.log('Emergency leave triggered');
+
+            // Stop all media streams
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                // Try to stop any active media streams
+                document.querySelectorAll('video').forEach(video => {
+                    if (video.srcObject) {
+                        video.srcObject.getTracks().forEach(track => track.stop());
+                        video.srcObject = null;
+                    }
+                });
+            }
+
+            // Navigate to home immediately
+            window.location.href = '/';
+        }
+
+        // Leave confirmation modal functions
+        function showLeaveConfirmModal() {
+            const modal = document.getElementById('leaveCallModal');
+            if (modal) {
+                modal.classList.add('active');
+                console.log('Leave confirmation modal shown');
+            }
+        }
+
+        function hideLeaveConfirmModal() {
+            const modal = document.getElementById('leaveCallModal');
+            if (modal) {
+                modal.classList.remove('active');
+                console.log('Leave confirmation modal hidden');
+            }
+        }
+
+        function confirmLeaveCall() {
+            hideLeaveConfirmModal();
+            showButtonFeedback('Leaving call...');
+
+            // Small delay to show feedback
+            setTimeout(() => {
+                // Try the normal app leave first
+                if (window.app && typeof window.app.leaveRoom === 'function') {
+                    try {
+                        window.app.leaveRoom();
+                    } catch (err) {
+                        console.error('App leave failed, using emergency leave:', err);
+                        emergencyLeave();
+                    }
+                } else {
+                    // App not ready, use emergency leave
+                    console.log('App not ready, using emergency leave');
+                    emergencyLeave();
+                }
+            }, 500);
+        }
+
+        function setupLeaveConfirmModal() {
+            const confirmBtn = document.getElementById('confirmLeaveBtn');
+            const cancelBtn = document.getElementById('cancelLeaveBtn');
+            const modalOverlay = document.getElementById('leaveCallModal');
+
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', confirmLeaveCall);
+            }
+
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', hideLeaveConfirmModal);
+            }
+
+            // Close modal when clicking outside
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', (e) => {
+                    if (e.target === modalOverlay) {
+                        hideLeaveConfirmModal();
+                    }
+                });
+            }
+
+            console.log('Leave confirmation modal setup complete');
+        }
+
+        // Simple button feedback (works even if app fails)
+        function setupSimpleButtonFeedback() {
+            // Mic button
+            const micBtn = document.getElementById('micBtn');
+            if (micBtn) {
+                micBtn.addEventListener('click', () => {
+                    if (micBtn.classList.contains('active')) {
+                        micBtn.classList.remove('active');
+                        micBtn.innerHTML = '🎤';
+                        showButtonFeedback('Microphone On');
+                    } else {
+                        micBtn.classList.add('active');
+                        micBtn.innerHTML = '🔇';
+                        showButtonFeedback('Microphone Off');
+                    }
+                }, { once: true }); // Will be replaced by app if it loads
+            }
+
+            // Camera button
+            const cameraBtn = document.getElementById('cameraBtn');
+            if (cameraBtn) {
+                cameraBtn.addEventListener('click', () => {
+                    if (cameraBtn.classList.contains('active')) {
+                        cameraBtn.classList.remove('active');
+                        cameraBtn.innerHTML = '📹';
+                        showButtonFeedback('Camera On');
+                    } else {
+                        cameraBtn.classList.add('active');
+                        cameraBtn.innerHTML = '📸';
+                        showButtonFeedback('Camera Off');
+                    }
+                }, { once: true });
+            }
+
+            // Chat button
+            const chatBtn = document.getElementById('chatToggleBtn');
+            if (chatBtn) {
+                chatBtn.addEventListener('click', () => {
+                    const chatPanel = document.getElementById('chatPanel');
+                    if (chatPanel) {
+                        chatPanel.classList.toggle('collapsed');
+                        showButtonFeedback(chatPanel.classList.contains('collapsed') ? 'Chat Closed' : 'Chat Open');
+                    }
+                });
+            }
+
+            // Participants button
+            const participantsBtn = document.getElementById('participantsBtn');
+            if (participantsBtn) {
+                participantsBtn.addEventListener('click', () => {
+                    const modal = document.getElementById('participantsModal');
+                    if (modal) {
+                        modal.classList.toggle('active');
+                    }
+                });
+
+                // Close modal
+                const closeBtn = document.getElementById('closeParticipantsModal');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        const modal = document.getElementById('participantsModal');
+                        if (modal) modal.classList.remove('active');
+                    });
+                }
+
+                // Close on overlay click
+                const modal = document.getElementById('participantsModal');
+                if (modal) {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) {
+                            modal.classList.remove('active');
+                        }
+                    });
+                }
+            }
+
+            // Leave control button (in control bar)
+            const leaveControlBtn = document.getElementById('leaveControlBtn');
+            if (leaveControlBtn) {
+                leaveControlBtn.addEventListener('click', () => {
+                    // Show the same confirmation modal
+                    showLeaveConfirmModal();
+                });
+            }
+        }
+
+        // Simple button feedback
+        function showButtonFeedback(message) {
+            console.log('Button:', message);
+
+            // Create simple toast notification
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #1E3A8A;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                z-index: 9999;
+                font-size: 14px;
+                animation: slideIn 0.3s ease-out;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+
+        // Setup leave buttons immediately (don't wait for app to load)
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Setting up leave buttons...');
+
+            // Setup simple button feedback first
+            setupSimpleButtonFeedback();
+
+            // Setup main leave button
+            const leaveBtn = document.getElementById('leaveBtn');
+
+            if (leaveBtn) {
+                // Remove existing listeners and add our handler
+                const newLeaveBtn = leaveBtn.cloneNode(true);
+                leaveBtn.parentNode.replaceChild(newLeaveBtn, leaveBtn);
+
+                newLeaveBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Leave button clicked');
+
+                    // Show the custom confirmation modal
+                    showLeaveConfirmModal();
+                });
+
+                console.log('Main leave button setup complete');
+            }
+
+            // Setup leave confirmation modal
+            setupLeaveConfirmModal();
+        });
+
+        // Global emergency leave (can be called from console)
+        window.emergencyLeave = emergencyLeave;
+        console.log('Emergency leave system ready. Type emergencyLeave() in console if needed.');
+    </script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+services:
+  # MongoDB for chat persistence
+  mongodb:
+    image: mongo:7
+    container_name: dotv-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: dotv
+    volumes:
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Optional: Redis (if you want a dedicated Redis instance)
+  # Comment this out if you're using an existing Redis on port 6379
+  redis:
+    image: redis:7-alpine
+    container_name: dotv-redis
+    ports:
+      - "6380:6379"  # Use port 6380 to avoid conflict
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    profiles:
+      - dedicated-redis  # Only start with --profile dedicated-redis
+
+  # Optional: RedisInsight for Redis GUI management
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: dotv-redis-insight
+    ports:
+      - "8001:8001"
+    depends_on:
+      - redis
+    restart: unless-stopped
+    profiles:
+      - dedicated-redis  # Only start with --profile dedicated-redis
+
+volumes:
+  redis-data:
+    driver: local
+  mongodb-data:
+    driver: local
+  mongodb-config:
+    driver: local
+
+networks:
+  default:
+    name: dotv-network
