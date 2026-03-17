@@ -1,24 +1,43 @@
 {
-  "name": "webrtc-video-call",
+  "name": "dotv",
   "version": "1.0.0",
   "main": "server.js",
   "dependencies": {
-    "express": "^4.21.2",
-    "nodemon": "^3.1.10",
-    "socket.io": "^4.8.1"
+    "connect-redis": "^7.1.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "express-session": "^1.17.3",
+    "mongoose": "^8.23.0",
+    "nodemon": "^3.1.14",
+    "redis": "^4.7.1",
+    "socket.io": "^4.8.3"
   },
   "scripts": {
-    "start": "nodemon -L server.js"
+    "start": "node server-enhanced.js",
+    "start:legacy": "nodemon -L server.js",
+    "dev": "nodemon -L server-enhanced.js",
+    "electron:dev": "cd electron && npm run dev",
+    "electron:build": "cd electron && npm run build",
+    "electron:pack": "cd electron && npm run pack",
+    "electron:dist": "cd electron && npm run dist",
+    "install:electron": "cd electron && npm install",
+    "db:setup": "node scripts/setup-databases.js",
+    "db:seed": "node scripts/seed-databases.js"
   },
-  "author": "Your Name",
+  "author": "DotV Team",
   "license": "MIT",
-  "description": "A simple WebRTC video call application using Socket.IO and Express.",
+  "description": "DotV - Voice & Video Communication Platform with WebRTC",
   "keywords": [
     "webrtc",
     "video",
     "call",
     "socket.io",
-    "express"
+    "express",
+    "pwa",
+    "electron",
+    "desktop",
+    "redis",
+    "mongodb"
   ],
   "repository": {
     "type": "git",
